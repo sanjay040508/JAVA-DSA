@@ -1,0 +1,46 @@
+import java.util.*;
+class graph
+{
+private int vertices;
+private LinkedList<Integer>[] adj;
+graph(int v)
+{
+    vertices=v;
+    adj=new LinkedList[v];
+    for(int i=0;i<v;i++)
+    {
+        adj[i]=new LinkedList<>();
+    }
+}
+void addedge(int v,int w)
+{
+    adj[v].add(w);
+    adj[w].add(v);
+}
+void DFS(int vertex,boolean visited[])
+{
+    visited[vertex]=true;
+    System.out.println(vertex);
+    for(int neighbour:adj[vertex])
+    {
+        if(!visited[neighbour])
+        {
+            DFS(neighbour,visited);
+        }
+    }
+}
+}
+class DFSgraphTraversal
+{
+    public static void main(String str[])
+    {
+        graph g=new graph(7);
+        g.addedge(1,2);
+        g.addedge(1,3);
+        g.addedge(2,4);
+        g.addedge(2,5);
+        g.addedge(3,6);
+        boolean visited[]=new boolean[100];
+        g.DFS(1,visited);
+    }
+}
