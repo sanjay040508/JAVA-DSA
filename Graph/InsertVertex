@@ -1,0 +1,32 @@
+import java.util.*;
+class graph
+{
+    LinkedList<Integer> g;
+    graph()
+    {
+        g=new LinkedList<Integer>();
+    }
+    void insertvertex(int v)
+    {
+        if(!g.contains(v))
+        {
+            g.add(v);
+            System.out.println("Vertex inserted:"+v);
+        }
+    }
+    void display()
+    {
+        System.out.println("Vertex:"+g);
+    }
+}
+class insertvertex
+{
+    public static void main(String str[])
+    {
+        graph a=new graph();
+        a.insertvertex(101);
+        a.insertvertex(226);
+        a.insertvertex(189);
+        a.display();
+    }
+}
