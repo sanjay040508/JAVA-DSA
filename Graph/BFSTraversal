@@ -1,0 +1,51 @@
+import java.util.*;
+class x1
+{
+    int vertices;
+    LinkedList<Integer>[] adj;
+    x1(int v) {
+        vertices = v;
+        adj = new LinkedList[v];
+        for(int i=0;i<v;i++)
+        {
+            adj[i]=new LinkedList<>();
+        }
+    }
+    void addEdge(int u,int v) {
+        adj[u].add(v);
+        adj[v].add(u);
+    }
+    void bfs(int st)
+    {
+        boolean[] visited=new boolean[vertices];
+        Queue<Integer> queue=new LinkedList<>();
+        visited[st]=true;                                     
+        queue.add(st);
+        while(!queue.isEmpty())
+        {
+            int current=queue.poll();
+            System.out.println(current);
+            for(int neighbour:adj[current])
+            {
+                if(!visited[neighbour])
+                {
+                    visited[neighbour]=true;
+                    queue.add(neighbour);
+                }
+            }
+        }
+    }
+}
+class BFSgraph
+{
+    public static void main(String str[])
+    {
+        x1 g=new x1(100);
+        g.addEdge(10,20);
+        g.addEdge(10,30);
+        g.addEdge(20,40);
+        g.addEdge(20,50);
+        g.bfs(10);
+    }
+
+}
