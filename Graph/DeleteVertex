@@ -1,0 +1,61 @@
+import java.util.*;
+class graph
+{
+    LinkedList<Integer>[] adj;
+    int v;
+    graph(int v1)
+    {
+        v=v1;
+        adj=new LinkedList[v];
+        for(int i=0;i<v;i++)
+        {
+            adj[i]=new LinkedList<>();
+        }
+    }
+    void addedge(int u,int v)
+    {
+        adj[u].add(v);
+        adj[v].add(u);
+    }
+    void removeVertex(int v1)
+    {
+        if(v1<0||v1>=v)
+        {
+            System.out.println("Invalid vertex");
+            return;
+        }
+        for(int i=0;i<v;i++)
+        {
+            adj[i].remove(Integer.valueOf(v1));
+        }
+        adj[v1].clear();
+        System.out.println("Vertex "+ v1 +" Removed Successfully");
+    }
+    void display()
+    {
+     for(int i=0;i<v;i+=10)
+        {
+            System.out.print(i+"---->");
+        for(int node:adj[i])
+        {
+            System.out.print(node+" ");
+        }
+        System.out.println();
+        }   
+
+    }
+}
+class DeleteVertex
+{
+    public static void main(String str[])
+    {
+        graph o1=new graph(51);
+        o1.addedge(10,20);
+        o1.addedge(10,30);
+        o1.addedge(20,40);
+        o1.addedge(20, 50);
+        o1.removeVertex(40);
+        o1.display();
+    }
+}
+            
